@@ -6,8 +6,11 @@ import {
 } from '@lvce-editor/virtual-dom-worker'
 import type { FileWatcherExplorerState } from '../FileWatcherExplorerState/FileWatcherExplorerState.ts'
 import * as AriaRoles from '../AriaRoles/AriaRoles.ts'
+import { summary, title } from '../UiStrings/UiStrings.ts'
 
-type VirtualDomNode = Readonly<Record<string, unknown>>
+type VirtualDomNode = Readonly<Record<string, unknown>> & {
+  readonly type: number
+}
 
 const tableHeadNode: VirtualDomNode = {
   childCount: 1,
@@ -80,7 +83,7 @@ const getTableDom = (
   const { processes } = state
   return [
     {
-      ariaLabel: 'File Watcher Explorer',
+      ariaLabel: title,
       ariaRowCount: processes.length + 1,
       childCount: 2,
       className: 'FileWatcherExplorerTable',
@@ -128,7 +131,7 @@ const getDom = (state: FileWatcherExplorerState): readonly VirtualDomNode[] => {
   return [
     rootNode,
     summaryNode,
-    text(`${total} watchers across ${processes.length} processes`),
+    text(summary(total, processes.length)),
     ...getTableDom(state),
   ]
 }
@@ -136,4 +139,8 @@ const getDom = (state: FileWatcherExplorerState): readonly VirtualDomNode[] => {
 export const renderItems = (
   _oldState: FileWatcherExplorerState,
   newState: FileWatcherExplorerState,
-): readonly any[] => [ViewletCommand.SetDom2, newState.uid, getDom(newState)]
+): readonly [method: string, uid: number, dom: readonly VirtualDomNode[]] => [
+  ViewletCommand.SetDom2,
+  newState.uid,
+  getDom(newState),
+]

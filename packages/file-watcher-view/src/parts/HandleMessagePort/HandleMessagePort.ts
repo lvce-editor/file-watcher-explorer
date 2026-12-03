@@ -4,12 +4,12 @@ import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const handleMessagePort = async (
   port: MessagePort,
-  commandMap: Readonly<Record<string, any>>,
+  commandMap: Readonly<Record<string, unknown>>,
 ): Promise<void> => {
   const executeViewletCommand = async (
     uid: number,
     command: string,
-    ...args: readonly any[]
+    ...args: readonly unknown[]
   ): Promise<void> => {
     const fn = commandMap[`FileWatcherExplorer.${command}`]
     if (typeof fn !== 'function') {

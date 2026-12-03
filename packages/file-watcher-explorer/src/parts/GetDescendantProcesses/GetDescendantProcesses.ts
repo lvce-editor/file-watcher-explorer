@@ -4,12 +4,7 @@ export const getDescendantProcesses = (
   processes: readonly ProcessInfo[],
   rootPid: number,
 ): readonly ProcessInfo[] => {
-  const children = new Map<number, ProcessInfo[]>()
-  for (const processInfo of processes) {
-    const items = children.get(processInfo.ppid) || []
-    items.push(processInfo)
-    children.set(processInfo.ppid, items)
-  }
+  const children = Map.groupBy(processes, (processInfo) => processInfo.ppid)
   const root = processes.find((processInfo) => processInfo.pid === rootPid)
   if (!root) {
     return []

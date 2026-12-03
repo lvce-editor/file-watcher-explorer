@@ -25,14 +25,16 @@ export const initializeFileWatcherExplorer = async (
     state.initializedPlatform = platform
     return
   }
-  if (platform === PlatformType.Remote) {
-    FileWatcherExplorerRpc.set(
-      await LaunchFileWatcherExplorerNode.launchFileWatcherExplorerNode(
-        handleClose,
-      ),
-    )
-    state.initializedPlatform = platform
+  if (platform !== PlatformType.Remote) {
+    return
   }
+
+  FileWatcherExplorerRpc.set(
+    await LaunchFileWatcherExplorerNode.launchFileWatcherExplorerNode(
+      handleClose,
+    ),
+  )
+  state.initializedPlatform = platform
 }
 
 export const dispose = async (): Promise<void> => {
