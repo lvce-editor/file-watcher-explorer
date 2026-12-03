@@ -16,4 +16,4 @@ export const set = (rpc: Rpc): void => {
 export const invoke = (
   method: string,
   ...params: readonly unknown[]
-): Promise<any> => Registry.invoke(method, ...params)
+): Promise<unknown> => Registry.invoke(method, ...params)

@@ -31,8 +31,17 @@ const handleClose = async (): Promise<void> => {
   }
 }
 
+interface CloseEventSource {
+  readonly addEventListener?: (
+    name: 'close',
+    listener: () => void,
+    options: { readonly once: true },
+  ) => void
+  readonly once?: (name: 'close', listener: () => void) => void
+}
+
 const listenForClose = (rpc: Rpc): void => {
-  const { ipc } = rpc as Rpc & { readonly ipc?: any }
+  const { ipc } = rpc as Rpc & { readonly ipc?: CloseEventSource }
   if (!ipc) {
     return
   }
@@ -81,7 +90,11 @@ const commandMap = {
   'ProcessId.getMainProcessId': ProcessId.getMainProcessId,
 }
 
-const getFactory = (): ((options: any) => Promise<Rpc>) => {
+type RpcFactory = (options: {
+  readonly commandMap: Readonly<typeof commandMap>
+}) => Promise<Rpc>
+
+const getFactory = (): RpcFactory => {
   if (process.argv.includes('--ipc-type=node-worker')) {
     return NodeWorkerRpcClient.create
   }

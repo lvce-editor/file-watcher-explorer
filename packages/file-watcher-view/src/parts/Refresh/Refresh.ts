@@ -23,15 +23,15 @@ export const refresh = async (
     )
     const rootPid =
       state.rootPid === -1
-        ? await FileWatcherExplorerRpc.invoke('ProcessId.getMainProcessId', {
+        ? ((await FileWatcherExplorerRpc.invoke('ProcessId.getMainProcessId', {
             includeElectronData: state.platform === PlatformType.Electron,
-          })
+          })) as number)
         : state.rootPid
     const snapshot: FileWatcherExplorerSnapshot =
-      await FileWatcherExplorerRpc.invoke(
+      (await FileWatcherExplorerRpc.invoke(
         'FileWatcherExplorer.getSnapshot',
         rootPid,
-      )
+      )) as FileWatcherExplorerSnapshot
     return {
       ...state,
       errorMessage: '',
