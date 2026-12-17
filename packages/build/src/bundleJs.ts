@@ -4,15 +4,9 @@ import pluginTypeScript from '@babel/preset-typescript'
 import { babel } from '@rollup/plugin-babel'
 import commonjs from '@rollup/plugin-commonjs'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
-import {
-  rollup,
-  type ModuleFormat,
-  type OutputOptions,
-  type RollupOptions,
-} from 'rollup'
+import { rollup, type ModuleFormat, type OutputOptions, type RollupOptions } from 'rollup'
 
-const commonjsPlugin =
-  commonjs as unknown as typeof import('@rollup/plugin-commonjs').default
+const commonjsPlugin = commonjs as unknown as typeof import('@rollup/plugin-commonjs').default
 
 interface BundleJsOptions {
   readonly cwd: string

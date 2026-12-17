@@ -1,8 +1,6 @@
 import type { FileWatcherExplorerState } from '../src/parts/FileWatcherExplorerState/FileWatcherExplorerState.ts'
 
-export const createTestState = (
-  overrides: Partial<FileWatcherExplorerState> = {},
-): FileWatcherExplorerState => ({
+export const createTestState = (overrides: Partial<FileWatcherExplorerState> = {}): FileWatcherExplorerState => ({
   assetDir: '',
   errorMessage: '',
   height: 100,

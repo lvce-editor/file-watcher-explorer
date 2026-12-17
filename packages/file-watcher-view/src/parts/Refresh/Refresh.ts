@@ -6,9 +6,7 @@ import * as InitializeFileWatcherExplorer from '../InitializeFileWatcherExplorer
 
 const webMessage = 'File Watcher Explorer is not supported on web.'
 
-export const refresh = async (
-  state: FileWatcherExplorerState,
-): Promise<FileWatcherExplorerState> => {
+export const refresh = async (state: FileWatcherExplorerState): Promise<FileWatcherExplorerState> => {
   if (state.platform === PlatformType.Web) {
     return {
       ...state,
@@ -18,21 +16,19 @@ export const refresh = async (
     }
   }
   try {
-    await InitializeFileWatcherExplorer.initializeFileWatcherExplorer(
-      state.platform,
-    )
+    await InitializeFileWatcherExplorer.initializeFileWatcherExplorer(state.platform)
     const rootPid =
       state.rootPid === -1
         ? ((await FileWatcherExplorerRpc.invoke('ProcessId.getMainProcessId', {
             includeElectronData: state.platform === PlatformType.Electron,
           })) as number)
         : state.rootPid
-    const snapshot: FileWatcherExplorerSnapshot =
-      (await FileWatcherExplorerRpc.invoke(
-        'FileWatcherExplorer.getSnapshot',
-        rootPid,
-      )) as FileWatcherExplorerSnapshot
+    const snapshot: FileWatcherExplorerSnapshot = (await FileWatcherExplorerRpc.invoke(
+      'FileWatcherExplorer.getSnapshot',
+      rootPid,
+    )) as FileWatcherExplorerSnapshot
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- refresh is the only command that updates this viewlet's state, so there are no concurrent edits to overwrite
       ...state,
       errorMessage: '',
       initial: false,
@@ -44,6 +40,7 @@ export const refresh = async (
     }
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- refresh is the only command that updates this viewlet's state, so there are no concurrent edits to overwrite
       ...state,
       errorMessage: error instanceof Error ? error.message : String(error),
       initial: false,

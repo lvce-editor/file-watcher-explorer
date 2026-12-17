@@ -11,14 +11,10 @@ test('counts one real fs.watch owned by a descendant process', async () => {
   const fixturePid = await E2eFixtureWatcher.createE2eFixtureWatcher(marker)
   try {
     expect(await CountInotifyWatches.countInotifyWatches(fixturePid)).toBe(1)
-    const snapshot = await GetFileWatcherSnapshot.getFileWatcherSnapshot(
-      process.pid,
-    )
+    const snapshot = await GetFileWatcherSnapshot.getFileWatcherSnapshot(process.pid)
     expect(snapshot.supported).toBe(true)
     expect(snapshot.total).toBeGreaterThanOrEqual(1)
-    expect(
-      snapshot.processes.find(({ pid }) => pid === fixturePid),
-    ).toMatchObject({
+    expect(snapshot.processes.find(({ pid }) => pid === fixturePid)).toMatchObject({
       pid: fixturePid,
       watcherCount: 1,
     })

@@ -11,32 +11,20 @@ import * as Refresh from '../Refresh/Refresh.ts'
 import * as Render2 from '../Render2/Render2.ts'
 import * as RenderEventListeners from '../RenderEventListeners/RenderEventListeners.ts'
 
-const handleDirectMessagePort = (port: MessagePort): Promise<void> =>
-  HandleMessagePort.handleMessagePort(port, commandMap)
+const handleDirectMessagePort = (port: MessagePort): Promise<void> => HandleMessagePort.handleMessagePort(port, commandMap)
 
 export const commandMap = {
   'FileWatcherExplorer.create': Create.create,
-  'FileWatcherExplorer.createE2eFixtureWatcher':
-    FileWatcherExplorerStates.wrapCommand(
-      E2eFixtureWatcher.createE2eFixtureWatcher,
-    ),
+  'FileWatcherExplorer.createE2eFixtureWatcher': FileWatcherExplorerStates.wrapCommand(E2eFixtureWatcher.createE2eFixtureWatcher),
   'FileWatcherExplorer.diff2': Diff2.diff2,
   'FileWatcherExplorer.dispose': Dispose.dispose,
-  'FileWatcherExplorer.disposeE2eFixtureWatcher':
-    FileWatcherExplorerStates.wrapCommand(
-      E2eFixtureWatcher.disposeE2eFixtureWatcher,
-    ),
+  'FileWatcherExplorer.disposeE2eFixtureWatcher': FileWatcherExplorerStates.wrapCommand(E2eFixtureWatcher.disposeE2eFixtureWatcher),
   'FileWatcherExplorer.getCommandIds': FileWatcherExplorerStates.getCommandIds,
   'FileWatcherExplorer.getKeyBindings': GetKeyBindings.getKeyBindings,
   'FileWatcherExplorer.handleMessagePort': handleDirectMessagePort,
-  'FileWatcherExplorer.loadContent': FileWatcherExplorerStates.wrapLoadContent(
-    LoadContent.loadContent,
-  ),
-  'FileWatcherExplorer.refresh': FileWatcherExplorerStates.wrapCommand(
-    Refresh.refresh,
-  ),
+  'FileWatcherExplorer.loadContent': FileWatcherExplorerStates.wrapLoadContent(LoadContent.loadContent),
+  'FileWatcherExplorer.refresh': FileWatcherExplorerStates.wrapCommand(Refresh.refresh),
   'FileWatcherExplorer.render2': Render2.render2,
-  'FileWatcherExplorer.renderEventListeners':
-    RenderEventListeners.renderEventListeners,
+  'FileWatcherExplorer.renderEventListeners': RenderEventListeners.renderEventListeners,
   'FileWatcherExplorer.terminate': terminate,
 }

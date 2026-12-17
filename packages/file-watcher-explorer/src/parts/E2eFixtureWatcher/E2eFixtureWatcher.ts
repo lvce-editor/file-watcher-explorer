@@ -33,19 +33,13 @@ const waitForWatcher = async (pid: number): Promise<void> => {
   throw new Error('Timed out waiting for e2e fixture watcher')
 }
 
-export const createE2eFixtureWatcher = async (
-  marker: string,
-): Promise<number> => {
+export const createE2eFixtureWatcher = async (marker: string): Promise<number> => {
   const directory = await mkdtemp(join(tmpdir(), 'lvce-file-watcher-'))
-  const childProcess = spawn(
-    process.execPath,
-    ['-e', fixtureScript, directory, marker],
-    {
-      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
-      shell: false,
-      stdio: 'ignore',
-    },
-  )
+  const childProcess = spawn(process.execPath, ['-e', fixtureScript, directory, marker], {
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+    shell: false,
+    stdio: 'ignore',
+  })
   childProcess.unref()
   if (!childProcess.pid) {
     await rm(directory, { force: true, recursive: true })
@@ -56,9 +50,7 @@ export const createE2eFixtureWatcher = async (
   return childProcess.pid
 }
 
-export const disposeE2eFixtureWatcher = async (
-  marker: string,
-): Promise<void> => {
+export const disposeE2eFixtureWatcher = async (marker: string): Promise<void> => {
   const fixture = fixtures.get(marker)
   if (!fixture) {
     return
