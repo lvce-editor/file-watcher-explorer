@@ -13,7 +13,4 @@ export const set = (rpc: Rpc): void => {
   Registry.set(rpc)
   state.connected = true
 }
-export const invoke = (
-  method: string,
-  ...params: readonly unknown[]
-): Promise<unknown> => Registry.invoke(method, ...params)
+export const invoke = (method: string, ...params: readonly unknown[]): Promise<unknown> => Registry.invoke(method, ...params)

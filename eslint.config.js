@@ -36,9 +36,7 @@ export default defineConfig([
     },
   },
   {
-    files: [
-      'packages/file-watcher-view/src/parts/LaunchFileWatcherExplorerNode/LaunchFileWatcherExplorerNode.ts',
-    ],
+    files: ['packages/file-watcher-view/src/parts/LaunchFileWatcherExplorerNode/LaunchFileWatcherExplorerNode.ts'],
     rules: {
       'virtual-dom/no-object-attribute-values': 'off',
     },

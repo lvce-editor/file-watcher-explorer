@@ -1,9 +1,6 @@
 import type { ProcessInfo } from '../ProcessInfo/ProcessInfo.ts'
 
-export const getDescendantProcesses = (
-  processes: readonly ProcessInfo[],
-  rootPid: number,
-): readonly ProcessInfo[] => {
+export const getDescendantProcesses = (processes: readonly ProcessInfo[], rootPid: number): readonly ProcessInfo[] => {
   const children = Map.groupBy(processes, (processInfo) => processInfo.ppid)
   const root = processes.find((processInfo) => processInfo.pid === rootPid)
   if (!root) {

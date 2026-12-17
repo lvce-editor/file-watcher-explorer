@@ -18,18 +18,11 @@ const writeJson = async (path: string, json: any): Promise<void> => {
 }
 
 const getGitTagFromGit = async (): Promise<string> => {
-  const { stdout, stderr, exitCode } = await execa(
-    'git',
-    ['describe', '--exact-match', '--tags'],
-    {
-      reject: false,
-    },
-  )
+  const { stdout, stderr, exitCode } = await execa('git', ['describe', '--exact-match', '--tags'], {
+    reject: false,
+  })
   if (exitCode) {
-    if (
-      exitCode === 128 &&
-      stderr.startsWith('fatal: no tag exactly matches')
-    ) {
+    if (exitCode === 128 && stderr.startsWith('fatal: no tag exactly matches')) {
       return '0.0.0-dev'
     }
     return '0.0.0-dev'
@@ -86,13 +79,9 @@ await bundleJs({
   external: ['electron'],
 })
 
-await cp(
-  join(root, 'packages', 'file-watcher-explorer', 'bin'),
-  join(dist, 'bin'),
-  {
-    recursive: true,
-  },
-)
+await cp(join(root, 'packages', 'file-watcher-explorer', 'bin'), join(dist, 'bin'), {
+  recursive: true,
+})
 await replace({
   path: join(dist, 'bin', 'fileWatcherExplorer.js'),
   occurrence: 'src/fileWatcherExplorerMain.js',
@@ -100,12 +89,8 @@ await replace({
 })
 
 const version = await getVersion()
-const packageJson = await readJson(
-  join(root, 'packages', 'file-watcher-explorer', 'package.json'),
-)
-const workerPackageJson = await readJson(
-  join(root, 'packages', 'file-watcher-view', 'package.json'),
-)
+const packageJson = await readJson(join(root, 'packages', 'file-watcher-explorer', 'package.json'))
+const workerPackageJson = await readJson(join(root, 'packages', 'file-watcher-view', 'package.json'))
 
 delete packageJson.scripts
 delete packageJson.devDependencies

@@ -4,19 +4,13 @@ import * as CountInotifyWatches from '../CountInotifyWatches/CountInotifyWatches
 import * as GetDescendantProcesses from '../GetDescendantProcesses/GetDescendantProcesses.ts'
 import * as GetProcessList from '../GetProcessList/GetProcessList.ts'
 
-const unsupportedMessage =
-  'File Watcher Explorer is currently only supported on Linux.'
+const unsupportedMessage = 'File Watcher Explorer is currently only supported on Linux.'
 
-const compareProcesses = (
-  left: ProcessInfoWithWatchers,
-  right: ProcessInfoWithWatchers,
-): number => {
+const compareProcesses = (left: ProcessInfoWithWatchers, right: ProcessInfoWithWatchers): number => {
   return right.watcherCount - left.watcherCount || left.pid - right.pid
 }
 
-export const getFileWatcherSnapshot = async (
-  rootPid: number,
-): Promise<FileWatcherSnapshot> => {
+export const getFileWatcherSnapshot = async (rootPid: number): Promise<FileWatcherSnapshot> => {
   if (process.platform !== 'linux') {
     return {
       message: unsupportedMessage,
@@ -26,16 +20,11 @@ export const getFileWatcherSnapshot = async (
     }
   }
   const allProcesses = await GetProcessList.getProcessList()
-  const descendants = GetDescendantProcesses.getDescendantProcesses(
-    allProcesses,
-    rootPid,
-  )
+  const descendants = GetDescendantProcesses.getDescendantProcesses(allProcesses, rootPid)
   const processes = await Promise.all(
     descendants.map(async (processInfo) => ({
       ...processInfo,
-      watcherCount: await CountInotifyWatches.countInotifyWatches(
-        processInfo.pid,
-      ),
+      watcherCount: await CountInotifyWatches.countInotifyWatches(processInfo.pid),
     })),
   )
   processes.sort(compareProcesses)
@@ -43,9 +32,6 @@ export const getFileWatcherSnapshot = async (
     message: '',
     processes,
     supported: true,
-    total: processes.reduce(
-      (total, processInfo) => total + processInfo.watcherCount,
-      0,
-    ),
+    total: processes.reduce((total, processInfo) => total + processInfo.watcherCount, 0),
   }
 }

@@ -16,10 +16,7 @@ export const clear = (): void => {
   state.rpc = undefined
 }
 
-export const invoke = (
-  method: string,
-  ...params: readonly unknown[]
-): Promise<unknown> => {
+export const invoke = (method: string, ...params: readonly unknown[]): Promise<unknown> => {
   const { rpc } = state
   if (!rpc) {
     throw new Error('File Watcher Explorer RPC is not initialized')

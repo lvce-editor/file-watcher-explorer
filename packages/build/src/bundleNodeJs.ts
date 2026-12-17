@@ -8,12 +8,7 @@ interface BundleNodeJsOptions {
   readonly external?: readonly string[]
 }
 
-export const bundleNodeJs = async ({
-  cwd,
-  from,
-  outFile,
-  external = [],
-}: BundleNodeJsOptions): Promise<void> => {
+export const bundleNodeJs = async ({ cwd, from, outFile, external = [] }: BundleNodeJsOptions): Promise<void> => {
   try {
     await bundleJs({
       cwd,

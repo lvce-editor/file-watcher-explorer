@@ -20,9 +20,7 @@ const exit = (): void => {
 
 const handleClose = async (): Promise<void> => {
   try {
-    const refCount = await SharedProcess.invoke(
-      'FileWatcherExplorer.decreaseRefCount',
-    )
+    const refCount = await SharedProcess.invoke('FileWatcherExplorer.decreaseRefCount')
     if (refCount === 0) {
       exit()
     }
@@ -32,11 +30,7 @@ const handleClose = async (): Promise<void> => {
 }
 
 interface CloseEventSource {
-  readonly addEventListener?: (
-    name: 'close',
-    listener: () => void,
-    options: { readonly once: true },
-  ) => void
+  readonly addEventListener?: (name: 'close', listener: () => void, options: { readonly once: true }) => void
   readonly once?: (name: 'close', listener: () => void) => void
 }
 
@@ -61,10 +55,7 @@ const handleMessagePort = async (messagePort: unknown): Promise<void> => {
   listenForClose(rpc)
 }
 
-const handleWebSocket = async (
-  handle: unknown,
-  request: unknown,
-): Promise<void> => {
+const handleWebSocket = async (handle: unknown, request: unknown): Promise<void> => {
   if (!handle || !request) {
     return
   }
@@ -78,21 +69,16 @@ const handleWebSocket = async (
 }
 
 const commandMap = {
-  'FileWatcherExplorer.createE2eFixtureWatcher':
-    E2eFixtureWatcher.createE2eFixtureWatcher,
-  'FileWatcherExplorer.disposeE2eFixtureWatcher':
-    E2eFixtureWatcher.disposeE2eFixtureWatcher,
-  'FileWatcherExplorer.getSnapshot':
-    GetFileWatcherSnapshot.getFileWatcherSnapshot,
+  'FileWatcherExplorer.createE2eFixtureWatcher': E2eFixtureWatcher.createE2eFixtureWatcher,
+  'FileWatcherExplorer.disposeE2eFixtureWatcher': E2eFixtureWatcher.disposeE2eFixtureWatcher,
+  'FileWatcherExplorer.getSnapshot': GetFileWatcherSnapshot.getFileWatcherSnapshot,
   'HandleElectronMessagePort.handleElectronMessagePort': handleMessagePort,
   'HandleMessagePort.handleMessagePort': handleMessagePort,
   'HandleWebSocket.handleWebSocket': handleWebSocket,
   'ProcessId.getMainProcessId': ProcessId.getMainProcessId,
 }
 
-type RpcFactory = (options: {
-  readonly commandMap: Readonly<typeof commandMap>
-}) => Promise<Rpc>
+type RpcFactory = (options: { readonly commandMap: Readonly<typeof commandMap> }) => Promise<Rpc>
 
 const getFactory = (): RpcFactory => {
   if (process.argv.includes('--ipc-type=node-worker')) {

@@ -4,18 +4,7 @@ import * as FileWatcherExplorerStates from '../src/parts/FileWatcherExplorerStat
 
 test('create stores the initial view state', () => {
   FileWatcherExplorerStates.clear()
-  const state = Create.create(
-    7,
-    'file-watcher-explorer:///',
-    1,
-    2,
-    300,
-    200,
-    undefined,
-    6,
-    2,
-    '/assets',
-  )
+  const state = Create.create(7, 'file-watcher-explorer:///', 1, 2, 300, 200, undefined, 6, 2, '/assets')
   expect(state).toMatchObject({
     initial: true,
     parentUid: 6,

@@ -6,9 +6,7 @@ import * as InitializeFileWatcherExplorer from '../InitializeFileWatcherExplorer
 
 const webMessage = 'File Watcher Explorer is not supported on web.'
 
-export const refresh = async (
-  state: FileWatcherExplorerState,
-): Promise<FileWatcherExplorerState> => {
+export const refresh = async (state: FileWatcherExplorerState): Promise<FileWatcherExplorerState> => {
   if (state.platform === PlatformType.Web) {
     return {
       ...state,
@@ -18,20 +16,17 @@ export const refresh = async (
     }
   }
   try {
-    await InitializeFileWatcherExplorer.initializeFileWatcherExplorer(
-      state.platform,
-    )
+    await InitializeFileWatcherExplorer.initializeFileWatcherExplorer(state.platform)
     const rootPid =
       state.rootPid === -1
         ? ((await FileWatcherExplorerRpc.invoke('ProcessId.getMainProcessId', {
             includeElectronData: state.platform === PlatformType.Electron,
           })) as number)
         : state.rootPid
-    const snapshot: FileWatcherExplorerSnapshot =
-      (await FileWatcherExplorerRpc.invoke(
-        'FileWatcherExplorer.getSnapshot',
-        rootPid,
-      )) as FileWatcherExplorerSnapshot
+    const snapshot: FileWatcherExplorerSnapshot = (await FileWatcherExplorerRpc.invoke(
+      'FileWatcherExplorer.getSnapshot',
+      rootPid,
+    )) as FileWatcherExplorerSnapshot
     return {
       ...state,
       errorMessage: '',

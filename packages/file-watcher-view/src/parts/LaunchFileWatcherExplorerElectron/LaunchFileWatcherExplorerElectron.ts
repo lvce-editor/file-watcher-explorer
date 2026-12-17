@@ -6,10 +6,7 @@ export const launchFileWatcherExplorerElectron = async (): Promise<Rpc> => {
   return LazyTransferMessagePortRpcParent.create({
     commandMap: {},
     send: async (port: MessagePort): Promise<void> => {
-      await RendererWorker.invokeAndTransfer(
-        'SendMessagePortToExtensionHostWorker.sendMessagePortToFileWatcherExplorer',
-        port,
-      )
+      await RendererWorker.invokeAndTransfer('SendMessagePortToExtensionHostWorker.sendMessagePortToFileWatcherExplorer', port)
     },
   })
 }

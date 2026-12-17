@@ -1,9 +1,5 @@
 import { ViewletCommand } from '@lvce-editor/constants'
-import {
-  mergeClassNames,
-  text,
-  VirtualDomElements,
-} from '@lvce-editor/virtual-dom-worker'
+import { mergeClassNames, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { FileWatcherExplorerState } from '../FileWatcherExplorerState/FileWatcherExplorerState.ts'
 import * as AriaRoles from '../AriaRoles/AriaRoles.ts'
 import { summary, title } from '../UiStrings/UiStrings.ts'
@@ -33,10 +29,7 @@ const headerCellNode: VirtualDomNode = {
 
 const messageNode: VirtualDomNode = {
   childCount: 1,
-  className: mergeClassNames(
-    'FileWatcherExplorer',
-    'FileWatcherExplorerMessage',
-  ),
+  className: mergeClassNames('FileWatcherExplorer', 'FileWatcherExplorerMessage'),
   type: VirtualDomElements.Div,
 }
 
@@ -52,15 +45,9 @@ const summaryNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-const fileWatcherExplorerNameCellClassName = mergeClassNames(
-  'FileWatcherExplorerCell',
-  'FileWatcherExplorerNameCell',
-)
+const fileWatcherExplorerNameCellClassName = mergeClassNames('FileWatcherExplorerCell', 'FileWatcherExplorerNameCell')
 
-const fileWatcherExplorerWatcherCountCellClassName = mergeClassNames(
-  'FileWatcherExplorerCell',
-  'FileWatcherExplorerWatcherCountCell',
-)
+const fileWatcherExplorerWatcherCountCellClassName = mergeClassNames('FileWatcherExplorerCell', 'FileWatcherExplorerWatcherCountCell')
 
 const cell = (className: string, value: string): readonly VirtualDomNode[] => [
   {
@@ -72,14 +59,9 @@ const cell = (className: string, value: string): readonly VirtualDomNode[] => [
   text(value),
 ]
 
-const header = (value: string): readonly VirtualDomNode[] => [
-  headerCellNode,
-  text(value),
-]
+const header = (value: string): readonly VirtualDomNode[] => [headerCellNode, text(value)]
 
-const getTableDom = (
-  state: FileWatcherExplorerState,
-): readonly VirtualDomNode[] => {
+const getTableDom = (state: FileWatcherExplorerState): readonly VirtualDomNode[] => {
   const { processes } = state
   return [
     {
@@ -111,10 +93,7 @@ const getTableDom = (
       },
       ...cell(fileWatcherExplorerNameCellClassName, processInfo.name),
       ...cell('FileWatcherExplorerCell', String(processInfo.pid)),
-      ...cell(
-        fileWatcherExplorerWatcherCountCellClassName,
-        String(processInfo.watcherCount),
-      ),
+      ...cell(fileWatcherExplorerWatcherCountCellClassName, String(processInfo.watcherCount)),
     ]),
   ]
 }
@@ -128,19 +107,10 @@ const getDom = (state: FileWatcherExplorerState): readonly VirtualDomNode[] => {
   if (displayMessage) {
     return [messageNode, text(displayMessage)]
   }
-  return [
-    rootNode,
-    summaryNode,
-    text(summary(total, processes.length)),
-    ...getTableDom(state),
-  ]
+  return [rootNode, summaryNode, text(summary(total, processes.length)), ...getTableDom(state)]
 }
 
 export const renderItems = (
   _oldState: FileWatcherExplorerState,
   newState: FileWatcherExplorerState,
-): readonly [method: string, uid: number, dom: readonly VirtualDomNode[]] => [
-  ViewletCommand.SetDom2,
-  newState.uid,
-  getDom(newState),
-]
+): readonly [method: string, uid: number, dom: readonly VirtualDomNode[]] => [ViewletCommand.SetDom2, newState.uid, getDom(newState)]

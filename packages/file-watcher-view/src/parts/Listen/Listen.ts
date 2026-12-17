@@ -5,7 +5,5 @@ import * as FileWatcherExplorerStates from '../FileWatcherExplorerStates/FileWat
 
 export const listen = async (): Promise<void> => {
   FileWatcherExplorerStates.registerCommands(CommandMap.commandMap)
-  RendererWorker.set(
-    await WebWorkerRpcClient.create({ commandMap: CommandMap.commandMap }),
-  )
+  RendererWorker.set(await WebWorkerRpcClient.create({ commandMap: CommandMap.commandMap }))
 }

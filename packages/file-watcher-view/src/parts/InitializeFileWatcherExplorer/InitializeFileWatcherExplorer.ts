@@ -12,16 +12,12 @@ const handleClose = (): void => {
   FileWatcherExplorerRpc.clear()
 }
 
-export const initializeFileWatcherExplorer = async (
-  platform: number,
-): Promise<void> => {
+export const initializeFileWatcherExplorer = async (platform: number): Promise<void> => {
   if (state.initializedPlatform === platform) {
     return
   }
   if (platform === PlatformType.Electron) {
-    FileWatcherExplorerRpc.set(
-      await LaunchFileWatcherExplorerElectron.launchFileWatcherExplorerElectron(),
-    )
+    FileWatcherExplorerRpc.set(await LaunchFileWatcherExplorerElectron.launchFileWatcherExplorerElectron())
     state.initializedPlatform = platform
     return
   }
@@ -29,11 +25,7 @@ export const initializeFileWatcherExplorer = async (
     return
   }
 
-  FileWatcherExplorerRpc.set(
-    await LaunchFileWatcherExplorerNode.launchFileWatcherExplorerNode(
-      handleClose,
-    ),
-  )
+  FileWatcherExplorerRpc.set(await LaunchFileWatcherExplorerNode.launchFileWatcherExplorerNode(handleClose))
   state.initializedPlatform = platform
 }
 

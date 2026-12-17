@@ -11,9 +11,7 @@ const getName = (command: string): string => {
 export const parsePsOutput = (stdout: string): readonly ProcessInfo[] => {
   const processes: ProcessInfo[] = []
   for (const line of stdout.split('\n')) {
-    const [pidText, ppidText, ...commandParts] = line
-      .trim()
-      .split(whitespaceRegex)
+    const [pidText, ppidText, ...commandParts] = line.trim().split(whitespaceRegex)
     if (!pidText || !ppidText || commandParts.length === 0) {
       continue
     }
