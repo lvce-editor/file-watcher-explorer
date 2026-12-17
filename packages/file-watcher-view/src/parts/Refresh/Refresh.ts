@@ -28,6 +28,7 @@ export const refresh = async (state: FileWatcherExplorerState): Promise<FileWatc
       rootPid,
     )) as FileWatcherExplorerSnapshot
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- refresh is the only command that updates this viewlet's state, so there are no concurrent edits to overwrite
       ...state,
       errorMessage: '',
       initial: false,
@@ -39,6 +40,7 @@ export const refresh = async (state: FileWatcherExplorerState): Promise<FileWatc
     }
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- refresh is the only command that updates this viewlet's state, so there are no concurrent edits to overwrite
       ...state,
       errorMessage: error instanceof Error ? error.message : String(error),
       initial: false,

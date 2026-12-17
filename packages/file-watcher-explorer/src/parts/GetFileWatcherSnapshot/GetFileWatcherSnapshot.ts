@@ -21,13 +21,13 @@ export const getFileWatcherSnapshot = async (rootPid: number): Promise<FileWatch
   }
   const allProcesses = await GetProcessList.getProcessList()
   const descendants = GetDescendantProcesses.getDescendantProcesses(allProcesses, rootPid)
-  const processes = await Promise.all(
+  const unsortedProcesses = await Promise.all(
     descendants.map(async (processInfo) => ({
       ...processInfo,
       watcherCount: await CountInotifyWatches.countInotifyWatches(processInfo.pid),
     })),
   )
-  processes.sort(compareProcesses)
+  const processes = unsortedProcesses.toSorted(compareProcesses)
   return {
     message: '',
     processes,
