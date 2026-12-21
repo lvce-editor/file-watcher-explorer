@@ -18,7 +18,7 @@ test('renders watcher total and process table', () => {
   const command = RenderItems.renderItems(state, state)
   expect(command[0]).toBe('Viewlet.setDom2')
   expect(command[1]).toBe(7)
-  expect(command[2]).toEqual(
+  expect(command[2]).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({
         ariaLabel: 'File Watcher Explorer',
@@ -40,7 +40,7 @@ test('renders unsupported message', () => {
     supported: false,
   })
   const dom = RenderItems.renderItems(state, state)[2]
-  expect(dom).toEqual(
+  expect(dom).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({
         className: 'FileWatcherExplorer FileWatcherExplorerMessage',

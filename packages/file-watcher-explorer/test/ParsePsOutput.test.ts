@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import * as ParsePsOutput from '../src/parts/ParsePsOutput/ParsePsOutput.ts'
 
 test('parsePsOutput parses pid, parent pid, name, and command', () => {
-  expect(ParsePsOutput.parsePsOutput('  42     1 /usr/bin/node server.js\n  43    42 bash -l')).toEqual([
+  expect(ParsePsOutput.parsePsOutput('  42     1 /usr/bin/node server.js\n  43    42 bash -l')).toStrictEqual([
     {
       command: '/usr/bin/node server.js',
       name: 'node',
@@ -19,5 +19,5 @@ test('parsePsOutput parses pid, parent pid, name, and command', () => {
 })
 
 test('parsePsOutput ignores malformed lines', () => {
-  expect(ParsePsOutput.parsePsOutput('header\n\ninvalid')).toEqual([])
+  expect(ParsePsOutput.parsePsOutput('header\n\ninvalid')).toStrictEqual([])
 })
