@@ -102,13 +102,9 @@ jobs:
 
       - run: npm publish --access public
         working-directory: ./dist
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - run: npm publish --access public
         working-directory: ./.tmp/dist-file-watcher-view
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish GitHub release
         env:
